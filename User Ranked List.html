@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Rankable List</title>
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #dff9ff; 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #000000;
+    }
+    .container {
+      background: #FFFFFF;
+      padding: 20px 30px;
+      border-radius: 12px;
+      width: 320px;                
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #242323; /* Secondary Color */
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      background: #78d0e3; /* Accent Yellow */
+      padding: 10px 12px;
+      margin: 8px 0;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s;
+      color: #242323;
+    }
+    li:hover {
+      background: #bbf3ff;
+    }
+    .buttons button {
+      margin-left: 5px;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+      color: #FFFFFF; 
+    }
+    .up {
+      background: #2d92a9;
+      color:white;
+    }
+    .up:hover {
+      background: #125766;
+      color:white;
+    }
+    .down {
+      background: #1aad95;
+      color:white;
+    }
+    .down:hover {
+      background: #086a5a;
+      color:white;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>User Rankable List</h2>
+    <ul id="itemList">
+      <li>
+        Item A
+        <div class="buttons">
+          <button class="up">Up</button>
+          <button class="down">Down</button>
+        </div>
+      </li>
+      <li>
+        Item B
+        <div class="buttons">
+          <button class="up">Up</button>
+          <button class="down">Down</button>
+        </div>
+      </li>
+      <li>
+        Item C
+        <div class="buttons">
+          <button class="up">Up</button>
+          <button class="down">Down</button>
+        </div>
+      </li>
+      <li>
+        Item D
+        <div class="buttons">
+          <button class="up">Up</button>
+          <button class="down">Down</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const list = document.getElementById("itemList");
+
+      list.addEventListener("click", (e) => {
+        if (e.target.tagName === "BUTTON") {   // FIXED: must be BUTTON
+          const li = e.target.closest("li");
+
+          if (e.target.classList.contains("up") && li.previousElementSibling) {
+            list.insertBefore(li, li.previousElementSibling);
+          } 
+          else if (e.target.classList.contains("down") && li.nextElementSibling) {
+            list.insertBefore(li.nextElementSibling, li);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
